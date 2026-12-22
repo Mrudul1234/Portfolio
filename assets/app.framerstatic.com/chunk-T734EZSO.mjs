@@ -1,0 +1,2 @@
+import{a as n}from"https://app.framerstatic.com/chunk-2FCXHKEL.mjs";import{e as r}from"https://app.framerstatic.com/chunk-WLHSDIGQ.mjs";var o=r(n());function e(t){return(0,o.jsx)("svg",{...t,role:"presentation",xmlns:"http://www.w3.org/2000/svg",width:"12",height:"12",fill:"none",children:(0,o.jsx)("path",{d:"M 1 6 L 11 6",fill:"transparent",stroke:"currentColor",strokeLinecap:"round",strokeLinejoin:"round"})})}export{e as a};
+//# sourceMappingURL=https://app.framerstatic.com/chunk-T734EZSO.mjs.map

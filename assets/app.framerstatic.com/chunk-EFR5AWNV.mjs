@@ -1,0 +1,2 @@
+import{a as r}from"https://app.framerstatic.com/chunk-LVTM6NBN.mjs";import{a as s}from"https://app.framerstatic.com/chunk-SWYZG2NI.mjs";import{e as o}from"https://app.framerstatic.com/chunk-WLHSDIGQ.mjs";var l=o(s(),1);function b(a){let e=a,u=new Set;return{subscribe(t){return u.add(t),()=>{u.delete(t)}},getSnapshot(){return e},set(t){if(!Object.is(e,t)){e=t;for(let n of u)n()}}}}function c(a){let e=r(()=>b(a));return(0,l.useLayoutEffect)(()=>{e.set(a)},[e,a]),e}export{b as a,c as b};
+//# sourceMappingURL=https://app.framerstatic.com/chunk-EFR5AWNV.mjs.map

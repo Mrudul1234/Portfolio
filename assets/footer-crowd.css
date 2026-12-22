@@ -1,0 +1,243 @@
+/* Footer CrowdCanvas (Skiper39) + Get in Touch Orbit Button + Layout Alignment */
+
+/* Ensure footer positions content in the upper zone and reserves bottom stage for the crowd */
+footer.framer-8mqpo {
+  position: relative !important;
+  overflow: hidden !important;
+  padding-top: 44px !important;
+  padding-bottom: 295px !important;
+  gap: 24px !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+}
+
+footer.framer-8mqpo.framer-v-1lphb2l.framer-12sexql {
+  padding-top: 40px !important;
+  padding-bottom: 265px !important;
+}
+
+footer.framer-8mqpo.framer-v-1m3uw7a.framer-12sexql {
+  padding-top: 36px !important;
+  padding-bottom: 235px !important;
+}
+
+/* Remove "Ready for the work ?" */
+footer.framer-8mqpo .framer-1me1f6v {
+  display: none !important;
+}
+
+/* Place "Let's talk" slightly higher & centered cleanly in Funnel Display */
+footer.framer-8mqpo svg.framer-ahm9ni {
+  width: 100% !important;
+  max-width: 1040px !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin: -8px auto 0 !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text {
+  overflow: visible !important;
+}
+
+footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text p.framer-text {
+  font-family: "Funnel Display", "Funnel Sans", sans-serif !important;
+  font-size: 184px !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+}
+
+/* WhiteContactOrbitButton ("Get in touch") */
+.cgt-get-in-touch-wrap {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -6px;
+}
+
+.cgt-orbit-btn {
+  position: relative;
+  display: inline-flex;
+  height: 50px;
+  width: 160px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 0;
+  background-color: #ffffff;
+  padding: 0;
+  font-family: "Sora", "Funnel Sans", Arial, Helvetica, sans-serif;
+  color: #14181e;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cgt-orbit-btn:active {
+  transform: scale(0.96);
+}
+
+.cgt-orbit-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.cgt-orbit-label {
+  position: relative;
+  z-index: 10;
+  margin-right: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cgt-orbit-circle {
+  position: absolute;
+  right: 8px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9999px;
+  color: #14181e;
+  transition: color 120ms ease;
+}
+
+.cgt-orbit-circle-bg {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  transform: scale(0);
+  border-radius: inherit;
+  background-color: #14181e;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cgt-orbit-arrow {
+  position: relative;
+  z-index: 10;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cgt-orbit-btn:hover .cgt-orbit-circle,
+.cgt-orbit-btn:focus-visible .cgt-orbit-circle,
+.cgt-orbit-btn[aria-expanded="true"] .cgt-orbit-circle {
+  color: #ffffff;
+  transition-delay: 80ms;
+}
+
+.cgt-orbit-btn:hover .cgt-orbit-circle-bg,
+.cgt-orbit-btn:focus-visible .cgt-orbit-circle-bg,
+.cgt-orbit-btn[aria-expanded="true"] .cgt-orbit-circle-bg {
+  transform: scale(1);
+}
+
+.cgt-orbit-btn:hover .cgt-orbit-arrow,
+.cgt-orbit-btn:focus-visible .cgt-orbit-arrow {
+  transform: rotate(-45deg);
+}
+
+.cgt-orbit-btn[aria-expanded="true"] .cgt-orbit-arrow {
+  transform: rotate(90deg);
+}
+
+/* Social links & email container: collapsed by default, solid black across phone, tablet/laptop, and desktop */
+footer.framer-8mqpo .framer-7judbf,
+footer.framer-8mqpo.framer-v-12sexql .framer-7judbf,
+footer.framer-8mqpo.framer-v-1lphb2l .framer-7judbf,
+footer.framer-8mqpo.framer-v-1m3uw7a .framer-7judbf {
+  position: relative !important;
+  z-index: 4 !important;
+  background-color: #000000 !important;
+  background: #000000 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  max-height: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(-10px) scale(0.97) !important;
+  margin-top: -16px !important;
+  transition:
+    max-height 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 460ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin-top 460ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+footer.framer-8mqpo .framer-3na8wb,
+footer.framer-8mqpo .framer-1arpflw {
+  background-color: #000000 !important;
+}
+
+footer.framer-8mqpo[data-contact-open="true"] .framer-7judbf {
+  max-height: 720px !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+  margin-top: 4px !important;
+}
+
+footer.framer-8mqpo .framer-1305i4t {
+  background-color: #0d0d0d !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Subtle bottom stage glow so real black-outlined OpenPeeps remain visible on dark footer */
+footer.framer-8mqpo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 290px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 55%,
+    transparent 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* CrowdCanvas layer: full footer height so heads never get sliced at the top */
+canvas.cgt-crowd-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cgt-orbit-label,
+  .cgt-orbit-circle,
+  .cgt-orbit-circle-bg,
+  .cgt-orbit-arrow,
+  footer.framer-8mqpo .framer-7judbf {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,2 @@
+import{g as n}from"https://app.framerstatic.com/chunk-ARJ7WQTJ.mjs";function c(t,o){switch(t?.type){case"array":return{...t,value:t.value.map(e=>c(e,o))};case"object":{let e={};for(let r in t.value)e[r]=c(t.value[r]??null,o);return{...t,value:e}}case"richtext":case"vectorsetitem":{let e=t.value;return!n(e)||typeof e.collectionId!="string"?t:{...t,value:{...e,collectionId:o(e.collectionId)}}}}return t}export{c as a};
+//# sourceMappingURL=https://app.framerstatic.com/chunk-TE7S7NU5.mjs.map

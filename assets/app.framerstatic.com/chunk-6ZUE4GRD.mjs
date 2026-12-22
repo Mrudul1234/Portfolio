@@ -1,0 +1,2 @@
+var s=new RegExp("^(\\P{L}*)(\\p{L})(.*)$","su");function o(t){return t.charAt(0).toUpperCase()+t.slice(1)}function a(t){return t.charAt(0).toLocaleUpperCase()+t.slice(1)}function c(t){return t.split(" ").map(o).join(" ")}function p(t){let r=t.match(s);if(!r)return t;let[,i,e,n]=r;return e?i+e.toUpperCase()+n:t}export{o as a,a as b,c,p as d};
+//# sourceMappingURL=https://app.framerstatic.com/chunk-6ZUE4GRD.mjs.map

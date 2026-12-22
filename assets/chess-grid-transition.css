@@ -1,0 +1,55 @@
+/* ChessGridTransition — adapted from Hyperiux Vault (https://vault.hyperiux.com)
+ * Per-route Tailwind colors matched to the site's design tokens:
+ *   Home (/)           : purple-700  #7e22ce (matches #8427de)
+ *   About me (/about-me): emerald-600 #059669 (matches #039754)
+ *   Projects (/projects): amber-400   #fbbf24 (matches #f4ac28)
+ */
+:root {
+  --cgt-color: #7e22ce;
+}
+
+#cgt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+}
+
+#cgt-overlay.cgt-unmounted {
+  opacity: 0;
+}
+
+.cgt-cell {
+  position: absolute;
+  background-color: var(--cgt-color);
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Pre-paint cover while arriving from another page (zero flash) */
+html.cgt-entering {
+  background-color: var(--cgt-color);
+}
+
+html.cgt-entering #main {
+  opacity: 0;
+}
+
+html.cgt-entering #cgt-overlay:not(.cgt-ready) {
+  background-color: var(--cgt-color);
+}
+
+html.cgt-reduced.cgt-entering {
+  background-color: transparent;
+}
+
+html.cgt-reduced.cgt-entering #cgt-overlay {
+  background-color: transparent;
+}
+
+#main.cgt-focus-target {
+  outline: none;
+}
