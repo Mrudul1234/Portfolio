@@ -1,0 +1,62 @@
+.project-folder-grid{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;column-gap:48px!important;row-gap:48px!important;width:100%!important;max-width:1128px;margin:0 auto;box-sizing:border-box;overflow:visible!important;isolation:isolate}
+.project-folder{box-sizing:border-box;display:flex;flex:0 1 320px;flex-direction:column;align-items:center;width:320px;max-width:100%;min-width:0;animation:folder-appear .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--folder-delay,0ms)}
+.project-folder__stage{position:relative;width:100%;height:auto;aspect-ratio:340/272;overflow:visible}
+.project-folder__object{position:absolute;left:50%;top:0;width:340px;height:272px;transform:translateX(-50%) scale(.94);transform-origin:top center;outline:none;cursor:pointer;isolation:isolate;--hinge:0deg;--lift:0px;--spread:0px;--fan:0deg}
+.project-folder__object:focus-visible{filter:drop-shadow(0 0 4px #8427de)}
+.project-folder__art{position:absolute;inset:0;overflow:hidden;border-radius:18px 18px 13px 13px;background:radial-gradient(ellipse at 20% 20%,var(--p4),transparent 36%),radial-gradient(ellipse at 76% 28%,var(--p3),transparent 44%),radial-gradient(ellipse at 55% 85%,var(--p2),transparent 53%),linear-gradient(var(--folder-angle),var(--p0),var(--p1),var(--p2),var(--p4));background-size:160% 160%;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 18px 30px rgba(34,20,48,.18)}
+.project-folder__art:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.3),transparent 37%,rgba(255,255,255,.12));mix-blend-mode:screen}
+.project-folder__files{position:absolute;inset:0;z-index:3;overflow:visible;pointer-events:none}
+.project-folder__file{position:absolute;left:36px;top:58px;width:268px;height:180px;box-sizing:border-box;overflow:hidden;border-radius:13px 13px 6px 6px;background:linear-gradient(150deg,#fffefa,#f3edf6);color:#25212a;text-decoration:none;box-shadow:0 6px 16px rgba(28,17,40,.2),inset 0 1px white;transform:translate(calc((var(--file-index) - 1.5)*5px),calc(var(--file-index)*-2px)) rotate(calc((var(--file-index) - 1.5)*-1deg));transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .35s;opacity:.98;pointer-events:none;z-index:calc(2 + var(--file-index))}
+.project-folder__file-head{position:absolute;top:12px;left:14px;right:14px;display:block;z-index:2;white-space:nowrap}
+.project-folder__file-name{display:block;overflow:hidden;text-overflow:ellipsis;font:600 12px/1.3 "Funnel Sans",sans-serif}
+.project-folder__preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.project-folder__code{position:absolute;inset:34px 14px 10px;overflow:hidden;margin:0;color:#38313d;font:10px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.project-folder__lines{position:absolute;top:44px;left:14px;right:14px;display:grid;gap:10px}.project-folder__lines i{height:5px;border-radius:4px;background:rgba(48,38,52,.15)}
+.project-folder__object[data-open] .project-folder__front{pointer-events:none}
+.project-folder__object[data-open] .project-folder__file{pointer-events:auto;transform:translate(calc((var(--file-index) - 1.5)*13px),calc(-30px + var(--file-index)*2px)) rotate(calc((var(--file-index) - 1.5)*-5deg));box-shadow:0 18px 30px rgba(28,17,40,.22)}
+.project-folder__object[data-open] .project-folder__file:hover,.project-folder__object[data-open] .project-folder__file:focus-visible{z-index:20;transform:translate(calc((var(--file-index) - 1.5)*13px),-30px) rotate(0);outline:2px solid #8427de;outline-offset:2px}
+.project-folder__front{position:absolute;left:0;top:74px;width:340px;height:198px;z-index:10;box-sizing:border-box;overflow:hidden;border:1px solid rgba(255,255,255,.56);border-radius:15px 15px 13px 13px;background:linear-gradient(180deg,color-mix(in srgb,var(--folder-tint) 30%,rgba(255,255,255,.58)),color-mix(in srgb,var(--folder-tint) 30%,rgba(255,255,255,.84)));backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 1px rgba(255,255,255,.75),0 12px 22px rgba(28,17,40,.18);transform-origin:50% 100%;transform:perspective(760px) rotateX(var(--hinge));transition:transform .65s cubic-bezier(.34,1.2,.5,1),background .3s}
+.project-folder__front:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.5);border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,rgba(255,255,255,.16),transparent 40%)}
+.project-folder__title{position:absolute;left:28px;bottom:48px;z-index:1;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#21192a;font:600 20px/1.2 "Funnel Sans",sans-serif;text-shadow:0 1px rgba(255,255,255,.5)}
+.project-folder__meta{position:absolute;left:28px;bottom:27px;z-index:1;color:#3d3048;font:500 12px/1.2 ui-monospace,Consolas,monospace}
+.project-folder__object:hover,.project-folder__object:focus-visible{--hinge:-11deg;--lift:-34px;--spread:8px;--fan:1.4deg}
+.project-folder__object[data-open]{--hinge:-24deg;--lift:-96px;--spread:40px;--fan:5deg}
+.project-folder__description{box-sizing:border-box;width:100%;margin:20px 0 12px;color:inherit;text-align:center;font-size:16px;line-height:1.5;white-space:normal;overflow:visible}
+.project-folder__github{align-self:center;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:108px;min-height:48px;padding:0 20px;overflow:hidden;border-radius:999px;color:#17121b;text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.project-folder__github:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(88,42,130,.17)}.project-folder__github:active{transform:translateY(0) scale(.97)}.project-folder__github .framer-q2e2cv,.project-folder__github .framer-hzr3V{position:relative;z-index:4}.project-folder__github .framer-q2e2cv p{margin:0}.project-folder__button-hover{position:absolute;inset:0;overflow:hidden;pointer-events:none}.project-folder__button-hover i{position:absolute;inset:0;background:#f4ac28;transform:translateY(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.project-folder__button-hover i:nth-child(2){background:#039754;transition-delay:.035s}.project-folder__button-hover i:nth-child(3){background:#8427de;transition-delay:.07s}.project-folder__github:hover .project-folder__button-hover i{transform:translateY(0)}
+.project-folder__github:focus-visible{outline:2px solid #8427de;outline-offset:4px}
+@keyframes folder-appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){.project-folder{flex-basis:320px}}
+@media(max-width:700px){.project-folder-grid{row-gap:48px!important;padding-inline:12px}.project-folder{flex:1 1 100%;width:min(320px,100%)}.project-folder__stage{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.project-folder,.project-folder *{animation:none!important;transition:none!important}}
+
+/* About-page layout overrides live in about-fix.css and are mobile-only. */
+.about-section-label{position:absolute;top:-32px;left:0;display:flex;align-items:center;gap:9px;box-sizing:border-box;width:auto;margin:0;color:#8427de;font:600 16px/1.2 "Funnel Sans",sans-serif;letter-spacing:-.01em}
+.about-section-label svg{width:18px;height:18px;fill:#8427de;flex:none}
+/* Shared motion rhythm for site-level interactions. */
+:root{--motion-ease:cubic-bezier(.22,1,.36,1);--motion-spring:cubic-bezier(.34,1.36,.5,1);--motion-press:100ms;--motion-hover:220ms;--motion-reveal:600ms;--motion-stagger:80ms}
+.project-folder-grid{align-items:stretch!important;column-gap:48px!important;row-gap:72px!important}
+.project-folder{animation:folder-appear var(--motion-reveal) var(--motion-ease) both;animation-delay:var(--folder-delay,0ms)}
+.project-folder__stage{transition:transform var(--motion-hover) var(--motion-ease)}
+.project-folder:hover .project-folder__stage,.project-folder:focus-within .project-folder__stage{transform:translateY(-4px)}
+.project-folder__object{cursor:default}
+.project-folder__file{cursor:default;transition:transform var(--motion-hover) var(--motion-spring),box-shadow var(--motion-hover) var(--motion-ease),opacity var(--motion-hover) var(--motion-ease)}
+.project-folder__object[data-open] .project-folder__file{pointer-events:none}
+.project-folder__object[data-open] .project-folder__file:hover,.project-folder__object[data-open] .project-folder__file:focus-visible{outline:none;transform:translate(calc((var(--file-index) - 1.5)*13px),-30px) rotate(calc((var(--file-index) - 1.5)*-5deg))}
+.project-folder__front{transition:transform var(--motion-hover) var(--motion-spring),background var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease)}
+.project-folder__description{flex:1 0 auto;width:100%;margin:20px 0 12px;white-space:normal;overflow:visible;text-overflow:clip;text-align:center;font-size:16px;line-height:1.5}
+.project-folder__github{flex:none;transition:transform var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease)}
+.project-folder__github:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(88,42,130,.17)}
+.project-folder__github:active{transition-duration:var(--motion-press);transform:scale(.97)}
+.project-folder__button-hover i{transition:transform var(--motion-hover) var(--motion-ease)}
+.project-folder-grid+.project-folder-grid{margin-top:72px}
+@media(max-width:1050px){.project-folder{flex-basis:320px}}
+@media(max-width:700px){.project-folder-grid{row-gap:72px!important}.project-folder{flex:1 1 100%;width:min(320px,100%)}}
+@media(hover:none){.project-folder:hover .project-folder__stage{transform:none}.project-folder__github:hover{transform:none;box-shadow:none}}
+.project-folder__object:focus-visible{outline:2px solid #8427de;outline-offset:4px}
+.project-folder__github .framer-hzr3V{transition:transform var(--motion-hover,var(--ease-smooth-out)) var(--motion-ease,cubic-bezier(.22,1,.36,1))}
+.project-folder__github:is(:hover,:focus-visible) .framer-hzr3V{transform:translateX(4px)}
+.motion-reveal{animation:motion-reveal-in var(--motion-reveal,600ms) var(--motion-ease,cubic-bezier(.22,1,.36,1)) var(--motion-delay,0ms) both}
+@keyframes motion-reveal-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.motion-reveal{animation:none!important;opacity:1!important;transform:none!important}}
+@media(max-width:359.98px){.project-folder__object{transform:translateX(-50%) scale(.8)}}
+@media(max-width:299.98px){.project-folder__object{transform:translateX(-50%) scale(.68)}}

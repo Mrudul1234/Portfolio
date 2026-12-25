@@ -1,0 +1,4 @@
+/* Hide top .framer-qu8yxn ("Mrudul" / M logo container) across all pages */
+.framer-qu8yxn {
+  display: none !important;
+}

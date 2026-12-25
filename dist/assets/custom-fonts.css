@@ -1,0 +1,80 @@
+/* Google Fonts Typography Overrides
+ * Headers & main titles : Funnel Display + Funnel Sans
+ * Subheadings / UI titles: Funnel Sans + Funnel Display
+ * Body / content         : Sora
+ */
+
+/* Primary display headers & hero/section titles */
+h1,
+h2,
+h1.framer-text,
+h2.framer-text,
+.framer-styles-preset-18vpnm8,
+.framer-styles-preset-18vpnm8.rich-text-wrapper p,
+.framer-styles-preset-q7xfa,
+.framer-styles-preset-q7xfa.rich-text-wrapper h1,
+.framer-styles-preset-1ruejzg,
+.framer-styles-preset-1ruejzg.rich-text-wrapper h2 {
+  --framer-font-family: "Funnel Display", "Funnel Sans", sans-serif !important;
+  --framer-font-family-bold: "Funnel Display", "Funnel Sans", sans-serif !important;
+  font-family: "Funnel Display", "Funnel Sans", sans-serif !important;
+}
+
+/* Subheaders, card titles, and UI/button titles */
+h3,
+h4,
+h5,
+h6,
+h3.framer-text,
+h4.framer-text,
+h5.framer-text,
+h6.framer-text,
+.framer-styles-preset-oijlk2,
+.framer-styles-preset-oijlk2.rich-text-wrapper h3,
+.framer-styles-preset-1u9lczf,
+.framer-styles-preset-1u9lczf.rich-text-wrapper p {
+  --framer-font-family: "Funnel Sans", "Funnel Display", sans-serif !important;
+  --framer-font-family-bold: "Funnel Sans", "Funnel Display", sans-serif !important;
+  font-family: "Funnel Sans", "Funnel Display", sans-serif !important;
+}
+
+/* Body & content text */
+body,
+p.framer-text,
+li.framer-text,
+blockquote.framer-text,
+.framer-styles-preset-39n0yg,
+.framer-styles-preset-39n0yg.rich-text-wrapper p,
+.framer-styles-preset-1hmofw0,
+.framer-styles-preset-1hmofw0.rich-text-wrapper p,
+.framer-styles-preset-1qbs4qm,
+.framer-styles-preset-1qbs4qm.rich-text-wrapper p {
+  --framer-font-family: "Sora", sans-serif !important;
+  --framer-font-family-bold: "Sora", sans-serif !important;
+  --framer-font-family-italic: "Sora", sans-serif !important;
+  --framer-font-family-bold-italic: "Sora", sans-serif !important;
+  font-family: "Sora", sans-serif !important;
+}
+
+/* Ensure nested spans/links inside headings keep heading font, and inside paragraphs keep Sora */
+h1 span.framer-text,
+h2 span.framer-text,
+h1 a.framer-text,
+h2 a.framer-text {
+  font-family: "Funnel Display", "Funnel Sans", sans-serif !important;
+}
+
+h3 span.framer-text,
+h4 span.framer-text,
+h5 span.framer-text,
+h6 span.framer-text,
+h3 a.framer-text,
+h4 a.framer-text {
+  font-family: "Funnel Sans", "Funnel Display", sans-serif !important;
+}
+
+p:not(.framer-styles-preset-18vpnm8):not(.framer-styles-preset-1u9lczf) span.framer-text,
+p:not(.framer-styles-preset-18vpnm8):not(.framer-styles-preset-1u9lczf) a.framer-text,
+li span.framer-text {
+  font-family: "Sora", sans-serif !important;
+}

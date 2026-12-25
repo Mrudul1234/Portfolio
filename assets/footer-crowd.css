@@ -108,7 +108,7 @@ footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text p.framer-tex
   font-family: "Sora", "Funnel Sans", Arial, Helvetica, sans-serif;
   color: #14181e;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cgt-orbit-btn:active {
@@ -128,7 +128,7 @@ footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text p.framer-tex
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
-  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cgt-orbit-circle {
@@ -140,7 +140,7 @@ footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text p.framer-tex
   place-items: center;
   border-radius: 9999px;
   color: #14181e;
-  transition: color 120ms ease;
+  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cgt-orbit-circle-bg {
@@ -150,13 +150,13 @@ footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text p.framer-tex
   transform: scale(0);
   border-radius: inherit;
   background-color: #14181e;
-  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cgt-orbit-arrow {
   position: relative;
   z-index: 10;
-  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cgt-orbit-btn:hover .cgt-orbit-circle,
@@ -307,4 +307,10 @@ canvas.cgt-crowd-canvas {
   footer.framer-8mqpo .framer-7judbf {
     transition: none !important;
   }
+}
+
+@media (hover: none) {
+  .cgt-orbit-btn:hover .cgt-circle-bg { transform: scale(0); }
+  .cgt-orbit-btn:hover .cgt-orbit-circle { color: #14181e; }
+  .cgt-orbit-btn:hover .cgt-orbit-arrow { transform: none; }
 }

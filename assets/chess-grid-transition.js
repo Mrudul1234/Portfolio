@@ -485,6 +485,10 @@
       return;
     }
 
+    // The static portfolio routes navigate immediately and use the shared CSS page reveal.
+    // Keep the grid transition available for non-static Framer routes only.
+    if (STATIC_ROUTES[normalizePath(u.pathname)]) return;
+
     e.preventDefault();
     e.stopPropagation();
 
@@ -516,8 +520,14 @@
 
   // Run immediately after <body> opens so entering cover is mounted before #main paints
   var pendingOnBoot = readPendingData();
-  var shouldEnter =
-    document.documentElement.classList.contains("cgt-entering") || Boolean(pendingOnBoot);
+  var isStaticPortfolioRoute = Boolean(STATIC_ROUTES[normalizePath(location.pathname)]);
+  if (isStaticPortfolioRoute) {
+    clearPendingFlag();
+    document.documentElement.classList.remove("cgt-entering", "cgt-reduced");
+  }
+  var shouldEnter = !isStaticPortfolioRoute && (
+    document.documentElement.classList.contains("cgt-entering") || Boolean(pendingOnBoot)
+  );
 
   var bootColor = applyColor(
     (pendingOnBoot && pendingOnBoot.color) || getColorForPath(location.pathname)

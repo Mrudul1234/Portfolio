@@ -1,0 +1,2 @@
+import{a as t}from"https://app.framerstatic.com/chunk-2FCXHKEL.mjs";import{e as o}from"https://app.framerstatic.com/chunk-WLHSDIGQ.mjs";var n=o(t());function r(){return(0,n.jsx)("svg",{xmlns:"http://www.w3.org/2000/svg",width:"10",height:"10",fill:"none",role:"presentation",children:(0,n.jsx)("path",{d:"m6.75 1.5-2.793 2.793a1 1 0 0 0 0 1.414L6.75 8.5",fill:"transparent",strokeWidth:"1",stroke:"currentColor",strokeLinecap:"round",strokeLinejoin:"round"})})}export{r as a};
+//# sourceMappingURL=https://app.framerstatic.com/chunk-RDE44P4R.mjs.map

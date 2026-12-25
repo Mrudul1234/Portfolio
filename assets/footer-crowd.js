@@ -90,6 +90,8 @@
     var availablePeeps = [];
     var crowd = [];
     var lastTime = 0;
+    var animationFrame = 0;
+    var isVisible = false;
 
     function createPeeps() {
       var width = img.naturalWidth;
@@ -264,23 +266,55 @@
     }
 
     function tick(now) {
+      animationFrame = 0;
+      if (!isVisible) return;
+
       var dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
       lastTime = now;
 
-      if (!prefersReducedMotion() && footer.offsetParent !== null) {
-        for (var i = crowd.length - 1; i >= 0; i--) {
-          updatePeep(crowd[i], dt);
-        }
-        render();
+      if (prefersReducedMotion() || footer.offsetParent === null) {
+        return;
       }
 
-      requestAnimationFrame(tick);
+      for (var i = crowd.length - 1; i >= 0; i--) {
+        updatePeep(crowd[i], dt);
+      }
+      render();
+      animationFrame = requestAnimationFrame(tick);
+    }
+
+    function stopLoop() {
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      lastTime = 0;
+    }
+
+    function startLoop() {
+      if (!isVisible || prefersReducedMotion() || animationFrame) return;
+      lastTime = 0;
+      animationFrame = requestAnimationFrame(tick);
     }
 
     createPeeps();
     resize();
-    if (!prefersReducedMotion()) {
-      requestAnimationFrame(tick);
+
+    if (typeof IntersectionObserver !== "undefined") {
+      var visibilityObserver = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].target !== footer) continue;
+          isVisible = entries[i].isIntersecting && entries[i].intersectionRatio > 0;
+          if (isVisible) {
+            render();
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        }
+      }, { threshold: 0 });
+      visibilityObserver.observe(footer);
+    } else {
+      isVisible = true;
+      startLoop();
     }
 
     window.addEventListener("resize", resize);
@@ -296,10 +330,15 @@
 
   function enhanceAllFooters(img) {
     var footers = document.querySelectorAll("footer.framer-8mqpo");
+    if (!footers.length) return false;
+
+    var complete = true;
     for (var i = 0; i < footers.length; i++) {
       mountGetInTouchButton(footers[i]);
       if (img) initCrowdOnFooter(footers[i], img);
+      if (!footers[i].querySelector("canvas.cgt-crowd-canvas")) complete = false;
     }
+    return complete;
   }
 
   function boot() {
@@ -308,12 +347,19 @@
     var img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = function () {
-      enhanceAllFooters(img);
-      if (typeof MutationObserver !== "undefined") {
-        var mo = new MutationObserver(function () {
-          enhanceAllFooters(img);
+      if (enhanceAllFooters(img) || typeof MutationObserver === "undefined") return;
+
+      var pending = 0;
+      var mo = new MutationObserver(function () {
+        if (pending) return;
+        pending = requestAnimationFrame(function () {
+          pending = 0;
+          if (enhanceAllFooters(img)) mo.disconnect();
         });
-        mo.observe(document.body, { childList: true, subtree: true });
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      if (enhanceAllFooters(img)) {
+        mo.disconnect();
       }
     };
     img.src = SPRITE_SRC;

@@ -1,0 +1,277 @@
+/* About page layout fixes. */
+.framer-AIiWO .framer-ok4rpq-container > .about-section-label {
+  top: auto !important;
+  bottom: calc(100% + 18px) !important;
+}
+
+@media (min-width: 1200px) {
+  .framer-AIiWO .framer-144pvew {
+    flex: none !important;
+    height: auto !important;
+  }
+
+  .framer-AIiWO .framer-1vyjpk7.about-portrait {
+    display: block !important;
+    flex: none !important;
+    align-self: center !important;
+    width: 370px !important;
+    max-width: none !important;
+    height: 406px !important;
+    min-height: 406px !important;
+    max-height: 406px !important;
+    aspect-ratio: auto !important;
+    margin-top: 0 !important;
+    padding: 0px !important;
+    border: 0 !important;
+    background: #fff !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .framer-AIiWO .framer-1vyjpk7.about-portrait img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 30% !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .framer-AIiWO .framer-1bvicss,
+  .framer-AIiWO .framer-1diwgyp {
+    height: auto !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+  }
+
+  .framer-AIiWO .framer-1diwgyp {
+    padding: 72px 16px 0 !important;
+    overflow: visible !important;
+  }
+
+  .framer-AIiWO .framer-1bvicss {
+    margin: 0 !important;
+  }
+
+  .framer-AIiWO .framer-144pvew {
+    display: grid !important;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr) !important;
+    grid-template-rows: auto !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    border: 1px solid #8427de !important;
+    background:
+      linear-gradient(#8427de, #8427de) 0 0 / 9px 9px no-repeat,
+      linear-gradient(#8427de, #8427de) 100% 0 / 9px 9px no-repeat,
+      linear-gradient(#8427de, #8427de) 0 100% / 9px 9px no-repeat,
+      linear-gradient(#8427de, #8427de) 100% 100% / 9px 9px no-repeat,
+      #fff !important;
+  }
+
+  .framer-AIiWO .framer-144pvew::before,
+  .framer-AIiWO .framer-144pvew::after {
+    display: none !important;
+  }
+
+  .framer-AIiWO .framer-144pvew > .ssr-variant.hidden-ugk7q0 {
+    display: none !important;
+  }
+
+  .framer-AIiWO .framer-144pvew > .ssr-variant.hidden-kbhine.hidden-1d5htkw {
+    display: contents !important;
+  }
+
+  .framer-AIiWO .framer-1vyjpk7.about-portrait {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  .framer-AIiWO .framer-1vyjpk7.about-portrait.hidden-ugk7q0 {
+    display: block !important;
+  }
+
+  .framer-AIiWO .framer-1vyjpk7.about-portrait img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 50% !important;
+    border-radius: 4px !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container {
+    display: contents !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container > .about-section-label {
+    position: absolute !important;
+    top: -55px !important;
+    bottom: auto !important;
+    left: 12px !important;
+    z-index: 9 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container > .about-section-label svg {
+    display: block !important;
+    width: 23.023px !important;
+    height: 23.022px !important;
+    min-width: 23.023px !important;
+    min-height: 23.022px !important;
+    flex: 0 0 23.023px !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container > .about-section-label span {
+    line-height: 1 !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-f2Uf4.framer-y0ivp6 {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    z-index: 50 !important;
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .framer-AIiWO .framer-f2Uf4[data-border="true"]::after,
+  .framer-AIiWO .framer-f2Uf4 [data-border="true"]::after {
+    display: none !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-jbqpyg,
+  .framer-AIiWO .framer-ok4rpq-container .framer-1di9sib {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-jbqpyg h1 {
+    font-size: clamp(18px, 5.4vw, 24px) !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-1di9sib p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  .framer-AIiWO .framer-f2Uf4 .framer-1y4si4v {
+    top: -75px !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Keep the requested mobile section reset last in the cascade. */
+@media (max-width: 809.98px) {
+  .framer-AIiWO .framer-f2Uf4 .framer-1y4si4v {
+    display: none !important;
+  }
+
+  .framer-AIiWO .framer-1bvicss,
+  .framer-AIiWO .framer-1diwgyp {
+    height: auto !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+  }
+
+  .framer-AIiWO .framer-1diwgyp {
+    padding: 72px 16px 0 !important;
+  }
+
+  .framer-AIiWO .framer-f2Uf4 .framer-1y4si4v {
+    top: auto !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: 140px !important;
+    height: 62px !important;
+    overflow: visible !important;
+    z-index: 100 !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-f2Uf4.framer-y0ivp6 {
+    position: relative !important;
+    z-index: 101 !important;
+    overflow: visible !important;
+  }
+
+  .framer-AIiWO .framer-f2Uf4 .framer-1gz35um {
+    top: 22px !important;
+    left: -8px !important;
+    z-index: 2 !important;
+  }
+
+  .framer-AIiWO .framer-f2Uf4 .framer-1btl9q3 {
+    display: flex !important;
+    width: max-content !important;
+    height: min-content !important;
+    box-sizing: border-box !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: -20px !important;
+    left: auto !important;
+    z-index: 100 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .framer-AIiWO .framer-f2Uf4 .framer-1btl9q3 .framer-1ri6cq,
+  .framer-AIiWO .framer-f2Uf4 .framer-1btl9q3 .framer-1ri6cq p {
+    width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+}

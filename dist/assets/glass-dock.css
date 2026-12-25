@@ -1,0 +1,407 @@
+/* GlassDock — 3-item Liquid Glass Dock with site-matched colors
+ * Home (Purple), About me (Green), Projects (Yellow/Amber)
+ */
+:root {
+  --duration-stagger: 80ms;
+  --duration-micro: 100ms;
+  --duration-quick: 220ms;
+  --duration-fast: 220ms;
+  --duration-medium: 220ms;
+  --duration-slow: 300ms;
+  --duration-very-slow: 600ms;
+
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.5, 1);
+
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+
+  --scale-large: 0.96;
+  --scale-small: 0.98;
+}
+
+/* Hide Framer's original pill navbar without removing it from React's tree */
+.framer-5nx1n6-container {
+  display: none !important;
+}
+
+#glass-dock-root {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 900;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gd-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.gd-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gd-shelf-wrap {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateZ(0);
+  bottom: 4px;
+  contain: layout style;
+}
+
+.gd-shelf-slab {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(210, 225, 248, 0.30) 48%,
+    rgba(145, 168, 208, 0.32) 84%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 18px 34px -8px rgba(18, 20, 46, 0.42),
+    0 4px 12px rgba(18, 20, 46, 0.18),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px) saturate(1.35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+}
+
+.gd-reflections {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateZ(0);
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  filter: blur(1.2px) saturate(1.15);
+  contain: layout style;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 50%, transparent 100%);
+}
+
+.gd-reflection-item {
+  flex-shrink: 0;
+  transform-origin: center top;
+  transform: scale(1, -0.52);
+}
+
+.gd-cap-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(240, 248, 255, 0.24) 28%,
+    rgba(255, 255, 255, 0.05) 68%,
+    transparent 100%
+  );
+}
+
+.gd-cap-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(240, 248, 255, 0.24) 28%,
+    rgba(255, 255, 255, 0.05) 68%,
+    transparent 100%
+  );
+}
+
+.gd-shelf-deck {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(235, 244, 255, 0.08) 55%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  border-top: 1.3px solid rgba(255, 255, 255, 0.85);
+  border-left: 1.2px solid rgba(255, 255, 255, 0.68);
+  border-right: 1.2px solid rgba(255, 255, 255, 0.68);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 5px rgba(255, 255, 255, 0.32);
+}
+
+.gd-shelf-lip {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.85) 12%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.85) 88%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+.gd-row {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+}
+
+.dock-slot {
+  contain: layout style;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dock-icon-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 22%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-micro) var(--ease-out);
+  outline: none;
+}
+
+.dock-icon-btn:active {
+  transform: scale(var(--scale-large));
+}
+
+.dock-icon-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 4px rgba(132, 39, 222, 0.75);
+}
+
+.dock-icon-visual {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.dock-icon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  user-select: none;
+}
+
+.dock-tooltip {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: "Funnel Sans", "Sora", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.96);
+  background: rgba(18, 20, 46, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transform: translate3d(-50%, var(--distance-small), 0) scale(var(--scale-small));
+  transition:
+    opacity 100ms var(--ease-out),
+    transform 120ms var(--ease-smooth-out);
+}
+
+.dock-tooltip-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(18, 20, 46, 0.94);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dock-item:not([data-active="true"]):is(:hover, :focus-within) .dock-tooltip {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+  transition:
+    opacity var(--duration-quick) var(--ease-out) var(--duration-micro),
+    transform var(--duration-fast) var(--ease-smooth-out) var(--duration-micro);
+}
+
+.gd-dot {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  transition: left 220ms var(--ease-smooth-out), opacity 220ms var(--ease-smooth-out), box-shadow 220ms var(--ease-smooth-out);
+}
+
+@keyframes dock-bounce {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  26% {
+    transform: translate3d(0, -18px, 0) scaleY(1.03);
+  }
+  52% {
+    transform: translate3d(0, 0, 0) scaleY(0.98);
+  }
+  74% {
+    transform: translate3d(0, -7px, 0) scaleY(1.01);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+.animate-dock-bounce {
+  animation: dock-bounce var(--duration-very-slow) var(--ease-bounce);
+}
+
+/* 1. Home (AppsIcon): 4 colored tiles burst outward in a staggered spring wave */
+.dock-tile-tl,
+.dock-tile-tr,
+.dock-tile-bl,
+.dock-tile-br {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duration-fast) var(--ease-smooth-out) 0ms;
+}
+.dock-item:is(:hover, :focus-within) .dock-tile-tl {
+  transform: translate3d(-6px, -6px, 0) scale(1.12) rotate(-8deg);
+  transition: transform var(--duration-slow) var(--ease-smooth-out) 0ms;
+}
+.dock-item:is(:hover, :focus-within) .dock-tile-tr {
+  transform: translate3d(6px, -6px, 0) scale(1.12) rotate(8deg);
+  transition: transform var(--duration-slow) var(--ease-smooth-out) var(--duration-stagger);
+}
+.dock-item:is(:hover, :focus-within) .dock-tile-bl {
+  transform: translate3d(-6px, 6px, 0) scale(1.12) rotate(8deg);
+  transition: transform var(--duration-slow) var(--ease-smooth-out) calc(var(--duration-stagger) * 2);
+}
+.dock-item:is(:hover, :focus-within) .dock-tile-br {
+  transform: translate3d(6px, 6px, 0) scale(1.12) rotate(-8deg);
+  transition: transform var(--duration-slow) var(--ease-smooth-out) calc(var(--duration-stagger) * 3);
+}
+
+/* 2. About me (ProfileIcon): head lifts & tilts playfully while bust rises */
+.dock-profile-head,
+.dock-profile-bust {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duration-medium) var(--ease-smooth-out);
+}
+.dock-item:is(:hover, :focus-within) .dock-profile-head {
+  transform: translate3d(0, -7.5px, 0) rotate(7deg) scale(1.11);
+}
+.dock-item:is(:hover, :focus-within) .dock-profile-bust {
+  transform: translate3d(0, -4.5px, 0) scale(1.07);
+}
+
+/* 3. Projects (CodeFolderIcon): terminal pops forward, </> splits wide, dots hop */
+.dock-code-folder,
+.dock-code-card,
+.dock-code-left,
+.dock-code-right,
+.dock-code-slash,
+.dock-code-dot,
+.dock-code-lines {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duration-medium) var(--ease-smooth-out);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-folder {
+  transform: rotate(2.5deg) scale(0.97);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-card {
+  transform: translate3d(0, -9px, 0) rotate(-3.5deg) scale(1.09);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-left {
+  transform: translate3d(-6.5px, 0, 0) scale(1.08);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-right {
+  transform: translate3d(6.5px, 0, 0) scale(1.08);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-slash {
+  transform: rotate(18deg) scale(1.16);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-dot-1 {
+  transform: translate3d(0, -3.5px, 0) scale(1.32);
+  transition-delay: 0ms;
+}
+.dock-item:is(:hover, :focus-within) .dock-code-dot-2 {
+  transform: translate3d(0, -3.5px, 0) scale(1.32);
+  transition-delay: var(--duration-stagger);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-dot-3 {
+  transform: translate3d(0, -3.5px, 0) scale(1.32);
+  transition-delay: calc(var(--duration-stagger) * 2);
+}
+.dock-item:is(:hover, :focus-within) .dock-code-lines {
+  transform: scaleX(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dock-bounce {
+    animation: none !important;
+  }
+  .dock-icon-visual,
+  .dock-tooltip,
+  .dock-item * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: none) {
+  .dock-item:hover .dock-icon-visual { transform: none !important; }
+  .dock-item:hover .dock-tooltip { opacity: 0; }
+}
+
+@media (max-width: 809.98px) {
+  .gd-shelf-slab {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(235, 241, 252, 0.82);
+  }
+}
