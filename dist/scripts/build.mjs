@@ -30,7 +30,7 @@ for (const page of ["index.html", "projects/index.html"]) {
 fs.rmSync(output, { recursive: true, force: true })
 fs.mkdirSync(output, { recursive: true })
 for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
-  if ([".git", "node_modules", "dist", ".agents", ".codex"].includes(entry.name)) continue
+  if ([".git", "node_modules", "dist", ".agents", ".codex", "vercel.json"].includes(entry.name)) continue
   fs.cpSync(path.join(root, entry.name), path.join(output, entry.name), { recursive: true })
 }
 console.log("Built static portfolio in dist/")
