@@ -53,3 +53,36 @@ html.cgt-reduced.cgt-entering #cgt-overlay {
 #main.cgt-focus-target {
   outline: none;
 }
+
+:where(button, [role="button"], input[type="button"], input[type="submit"]) {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: transform, filter, box-shadow, background-color, border-color, color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  :where(button, [role="button"], input[type="button"], input[type="submit"]):hover {
+    filter: brightness(1.035);
+  }
+}
+
+:where(button, [role="button"], input[type="button"], input[type="submit"]):active {
+  transform: scale(0.98);
+  filter: brightness(0.97);
+  transition-duration: 90ms;
+}
+
+:where(a[href]) {
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(a[href]):active {
+  opacity: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, [role="button"], input[type="button"], input[type="submit"], a[href]) {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -9,7 +9,7 @@
   var STORAGE_KEY = "cgt-pending";
   var PENDING_TTL_MS = 10000;
   var DEFAULT_GRID_SIZE = 8;
-  var DEFAULT_DURATION = 1;
+  var DEFAULT_DURATION = 0.72;
   // Overlap hides hairline seams between blocks
   var OVERLAP = 2;
   var REDUCED_MOTION_FADE = 0.2;
@@ -245,13 +245,13 @@
   function addGridTasks(tasks, direction, safeDuration) {
     var cols = currentMetrics.cols;
     var rows = currentMetrics.rows;
-    var cellDuration = 0.8 * safeDuration;
+    var cellDuration = 0.7 * safeDuration;
 
     for (var row = 0; row < rows; row++) {
       for (var col = 0; col < cols; col++) {
         (function (cell, colIndex, rowIndex) {
           if (!cell) return;
-          var delay = rowIndex * 0.1 + colIndex * 0.1;
+          var delay = rowIndex * 0.045 + colIndex * 0.045;
 
           if (direction === 1) {
             var fromX = (cols - colIndex + 1) * 100;
@@ -460,6 +460,7 @@
       bypassNextClick = false;
       return;
     }
+    if (isTransitioning) return;
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
       return;
     }
@@ -484,10 +485,6 @@
     ) {
       return;
     }
-
-    // The static portfolio routes navigate immediately and use the shared CSS page reveal.
-    // Keep the grid transition available for non-static Framer routes only.
-    if (STATIC_ROUTES[normalizePath(u.pathname)]) return;
 
     e.preventDefault();
     e.stopPropagation();
@@ -520,14 +517,8 @@
 
   // Run immediately after <body> opens so entering cover is mounted before #main paints
   var pendingOnBoot = readPendingData();
-  var isStaticPortfolioRoute = Boolean(STATIC_ROUTES[normalizePath(location.pathname)]);
-  if (isStaticPortfolioRoute) {
-    clearPendingFlag();
-    document.documentElement.classList.remove("cgt-entering", "cgt-reduced");
-  }
-  var shouldEnter = !isStaticPortfolioRoute && (
-    document.documentElement.classList.contains("cgt-entering") || Boolean(pendingOnBoot)
-  );
+  var shouldEnter = true;
+  document.documentElement.classList.add("cgt-entering");
 
   var bootColor = applyColor(
     (pendingOnBoot && pendingOnBoot.color) || getColorForPath(location.pathname)
