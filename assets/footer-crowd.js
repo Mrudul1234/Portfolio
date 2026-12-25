@@ -224,10 +224,29 @@
       ctx.restore();
     }
 
+    function adjustHeightOnly(newH) {
+      var dpr = window.devicePixelRatio || 1;
+      var deltaY = newH - stage.height;
+      stage.height = newH;
+      canvas.height = Math.round(newH * dpr);
+
+      for (var i = 0; i < crowd.length; i++) {
+        crowd[i].y += deltaY;
+        crowd[i].anchorY += deltaY;
+        crowd[i].startY += deltaY;
+      }
+      render();
+    }
+
     function resize() {
       var w = canvas.clientWidth || footer.clientWidth || window.innerWidth;
       var h = canvas.clientHeight || footer.clientHeight || 520;
       if (w <= 0 || h <= 0) return;
+
+      if (crowd.length > 0 && w === stage.width && h !== stage.height) {
+        adjustHeightOnly(h);
+        return;
+      }
 
       var dpr = window.devicePixelRatio || 1;
       stage.width = w;
