@@ -10,6 +10,13 @@
     height: auto !important;
   }
 
+  .framer-AIiWO .framer-ok4rpq-container .framer-f2Uf4.framer-y0ivp6 {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
   .framer-AIiWO .framer-1vyjpk7.about-portrait {
     display: block !important;
     flex: none !important;
@@ -34,6 +41,68 @@
     height: 100% !important;
     object-fit: cover !important;
     object-position: 50% 30% !important;
+  }
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .framer-AIiWO .framer-144pvew {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(24px, 4vw, 40px) !important;
+    width: 100% !important;
+    max-width: 800px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+  }
+
+  .framer-AIiWO .framer-1vyjpk7.about-portrait {
+    display: block !important;
+    flex: 0 1 clamp(280px, 36vw, 370px) !important;
+    width: clamp(280px, 36vw, 370px) !important;
+    min-width: 0 !important;
+    max-width: 370px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 !important;
+    overflow: hidden !important;
+  }
+
+  .framer-AIiWO .framer-1vyjpk7.about-portrait img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 30% !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container {
+    flex: 0 1 350px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 350px !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-f2Uf4.framer-y0ivp6 {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-jbqpyg,
+  .framer-AIiWO .framer-ok4rpq-container .framer-1di9sib {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-jbqpyg h1,
+  .framer-AIiWO .framer-ok4rpq-container .framer-1di9sib p {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
   }
 }
 
@@ -68,6 +137,7 @@
     padding: 12px !important;
     box-sizing: border-box !important;
     overflow: visible !important;
+    position: relative !important;
     border: 1px solid #8427de !important;
     background:
       linear-gradient(#8427de, #8427de) 0 0 / 9px 9px no-repeat,
@@ -126,9 +196,9 @@
 
   .framer-AIiWO .framer-ok4rpq-container > .about-section-label {
     position: absolute !important;
-    top: -55px !important;
+    top: -67px !important;
     bottom: auto !important;
-    left: 12px !important;
+    left: 24px !important;
     z-index: 9 !important;
     display: flex !important;
     align-items: center !important;
@@ -244,9 +314,20 @@
   }
 
   .framer-AIiWO .framer-ok4rpq-container .framer-f2Uf4.framer-y0ivp6 {
-    position: relative !important;
+    position: static !important;
     z-index: 101 !important;
     overflow: visible !important;
+  }
+
+  .framer-AIiWO .framer-f2Uf4 .framer-fosjid,
+  .framer-AIiWO .framer-ok4rpq-container > .about-section-label {
+    display: none !important;
+  }
+
+  .framer-AIiWO .framer-ok4rpq-container .framer-n3ij87 {
+    position: absolute !important;
+    top: -32px !important;
+    left: 12px !important;
   }
 
   .framer-AIiWO .framer-f2Uf4 .framer-1gz35um {
@@ -274,4 +355,5 @@
     max-width: none !important;
     white-space: nowrap !important;
   }
+
 }

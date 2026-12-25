@@ -346,21 +346,23 @@
 
     var img = new Image();
     img.crossOrigin = "anonymous";
-    img.onload = function () {
-      if (enhanceAllFooters(img) || typeof MutationObserver === "undefined") return;
-
-      var pending = 0;
-      var mo = new MutationObserver(function () {
+    var pending = 0;
+    var footerObserver = null;
+    if (typeof MutationObserver !== "undefined") {
+      footerObserver = new MutationObserver(function () {
         if (pending) return;
         pending = requestAnimationFrame(function () {
           pending = 0;
-          if (enhanceAllFooters(img)) mo.disconnect();
+          var sprite =
+            img.complete && img.naturalWidth && img.naturalHeight ? img : null;
+          enhanceAllFooters(sprite);
         });
       });
-      mo.observe(document.body, { childList: true, subtree: true });
-      if (enhanceAllFooters(img)) {
-        mo.disconnect();
-      }
+      footerObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    img.onload = function () {
+      enhanceAllFooters(img);
     };
     img.src = SPRITE_SRC;
   }

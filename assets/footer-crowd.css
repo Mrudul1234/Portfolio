@@ -5,6 +5,7 @@ footer.framer-8mqpo,
 footer.framer-8mqpo.framer-12sexql,
 footer.framer-8mqpo.framer-v-12sexql.framer-12sexql {
   position: relative !important;
+  isolation: isolate !important;
   box-sizing: border-box !important;
   width: 100% !important;
   height: auto !important;
@@ -55,7 +56,7 @@ footer.framer-8mqpo svg.framer-ahm9ni {
   margin: -8px auto 0 !important;
   display: block !important;
   position: relative !important;
-  z-index: 3 !important;
+  z-index: 10 !important;
 }
 
 footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text {
@@ -64,7 +65,7 @@ footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text {
 
 footer.framer-8mqpo svg.framer-ahm9ni foreignObject.framer-fit-text p.framer-text {
   font-family: "Funnel Display", "Funnel Sans", sans-serif !important;
-  font-size: 184px !important;
+  font-size: clamp(72px, 18vw, 184px) !important;
   font-weight: 600 !important;
   line-height: 1.06 !important;
   letter-spacing: -0.025em !important;
@@ -310,7 +311,14 @@ canvas.cgt-crowd-canvas {
 }
 
 @media (hover: none) {
-  .cgt-orbit-btn:hover .cgt-circle-bg { transform: scale(0); }
-  .cgt-orbit-btn:hover .cgt-orbit-circle { color: #14181e; }
-  .cgt-orbit-btn:hover .cgt-orbit-arrow { transform: none; }
+  .cgt-orbit-btn:not([aria-expanded="true"]):hover .cgt-orbit-circle-bg {
+    transform: scale(0);
+  }
+  .cgt-orbit-btn:not([aria-expanded="true"]):hover .cgt-orbit-circle {
+    color: #14181e;
+    transition-delay: 0ms;
+  }
+  .cgt-orbit-btn:not([aria-expanded="true"]):hover .cgt-orbit-arrow {
+    transform: none;
+  }
 }
